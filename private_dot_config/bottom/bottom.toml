@@ -21,7 +21,7 @@
 # Whether to set CPU% on a process to be based on the total CPU or per-core CPU% (not divided by the number of cpus).
 # unnormalized_cpu = true
 # Whether to group processes with the same name together by default.
-group_processes = true
+# group_processes = true
 # Whether to make process searching case sensitive by default.
 #case_sensitive = false
 # Whether to make process searching look for matching the entire word by default.
@@ -58,10 +58,6 @@ battery = true
 #disable_click = false
 # Built-in themes.  Valid values are "default", "default-light", "gruvbox", "gruvbox-light", "nord", "nord-light"
 #color = "default"
-# Show memory values in the processes widget as values by default
-mem_as_value = true
-# Show tree mode by default in the processes widget.
-tree = false
 # Shows an indicator in table widgets tracking where in the list you are.
 #show_table_scroll_position = false
 # Show processes as their commands by default in the process widget.
@@ -76,15 +72,25 @@ tree = false
 #disable_advanced_kill = false
 # Shows GPU(s) memory
 enable_gpu_memory = true
-# Shows cache and buffer memory
-enable_cache_memory = true
 # How much data is stored at once in terms of time.
 retention = "10m"
 
 # These are flags around the process widget.
 
-#[processes]
-#columns = ["PID", "Name", "CPU%", "Mem%", "R/s", "W/s", "T.Read", "T.Write", "User", "State"]
+[processes]
+# Show tree mode by default in the processes widget.
+default_tree = false
+# Show process memory usage as values by default.
+default_memory_value = true
+columns = ["PID", "Name", "CPU%", "Mem%", "R/s", "W/s"]
+
+[temperature]
+default_sort = "Temp"
+sort_order = "Descending"
+
+[memory]
+# Shows cache and buffer memory
+cache_memory = true
 
 # These are all the components that support custom theming.  Note that colour support
 # will depend on terminal support.
@@ -145,23 +151,23 @@ retention = "10m"
       [[row.child.child]]
         ratio=5
         type="proc"
+        default=true
     [[row.child]]
       ratio=2
       [[row.child.child]]
         ratio=15
         type="battery"
       [[row.child.child]]
-        ratio=40
+        ratio=30
         type="temp"
       [[row.child.child]]
-        ratio=15
+        ratio=25
         type="disk"
 [[row]]
   ratio=30
     [[row.child]]
       ratio=4
       type="cpu"
-      default=true
     [[row.child]]
       ratio=2
       type="net"
