@@ -184,3 +184,8 @@ run = 'layout tiling'
 [[on-window-detected]]
 if.app-id = 'com.mitchellh.ghostty'
 run = 'layout floating'
+
+[[on-window-detected]]
+if.app-name-regex-substring = '^Zen$'
+if.window-title-regex-substring = '(^| — )Little Zen$'
+run = 'layout floating'
